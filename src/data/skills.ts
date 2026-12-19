@@ -1,0 +1,91 @@
+import { SkillCategory } from '../types/portfolio';
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    subtitle: 'API design, server architecture, and data access layers',
+    skills: [
+      'Java',
+      'Spring Boot',
+      'Python',
+      'Django',
+      'Django REST Framework',
+      'RESTful API Development',
+      'Hibernate',
+      'Maven',
+      'Java MVC Architecture',
+      'JDBC',
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    subtitle: 'Component-driven interfaces and typed client state',
+    skills: [
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'HTML',
+      'CSS',
+      'Tailwind CSS',
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    subtitle: 'Relational schema design, querying, and persistence',
+    skills: ['PostgreSQL', 'MySQL', 'SQL Server', 'SQLite'],
+  },
+  {
+    id: 'devops',
+    title: 'DevOps and Infrastructure',
+    subtitle: 'Containerization, reverse proxies, and Linux environments',
+    skills: [
+      'Docker',
+      'Traefik',
+      'Nginx',
+      'Linux',
+      'Ubuntu',
+      'Kali Linux',
+      'Shell Scripting',
+      'HTTPS Routing',
+    ],
+  },
+  {
+    id: 'networking',
+    title: 'Networking',
+    subtitle: 'Routing protocols, local networks, and packet simulation',
+    skills: [
+      'Cisco Packet Tracer',
+      'Routing and Switching',
+      'LAN Setup',
+      'Network Fundamentals',
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools and Platforms',
+    subtitle: 'Version control, API testing, caching, and object storage',
+    skills: [
+      'Git',
+      'GitHub',
+      'Swagger/OpenAPI',
+      'Postman',
+      'Redis',
+      'AWS S3',
+      'Maven',
+    ],
+  },
+  {
+    id: 'analytics',
+    title: 'Data Analytics',
+    subtitle: 'Data preparation, aggregation, and reporting dashboards',
+    skills: [
+      'Power BI',
+      'SQL Queries and Aggregation',
+      'Dashboard Design',
+      'Data Cleaning and Preprocessing',
+    ],
+  },
+];
