@@ -1,135 +1,241 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+
+  **Software Engineering Graduate | Backend-Focused Full-Stack Developer**
+
+  [Live Portfolio](https://samillah-mutoni-profile.vercel.app/) · [GitHub Repository](https://github.com/Samillah47/samillah-mutoni-profile)
 </div>
 
 # Samillah Mutoni — Portfolio
 
-Personal portfolio and contact backend for Samillah Mutoni, a Software Engineering graduate and backend-focused full-stack developer based in Rwanda.
+## About
 
-The frontend is a React 19 + TypeScript single-page app built with Vite and Tailwind CSS. The backend is an Express 4 server that serves the built frontend, exposes the CV download and contact API endpoints, and sends contact form messages through Resend.
+Personal portfolio and contact application for **Samillah Mutoni**, a Software Engineering graduate and backend-focused full-stack developer based in Rwanda.
+
+The application showcases my technical skills, projects, professional experience, education, and certifications.
+
+**Live Website:** https://samillah-mutoni-profile.vercel.app/
+
+The frontend is built with React 19, TypeScript, Vite, and Tailwind CSS. The backend uses Express 4 to provide API endpoints, CV downloads, and contact form functionality through Resend.
 
 ## Features
 
-- Responsive portfolio with project case studies, experience, education, certifications, and contact sections.
-- Server-side contact form validation, per-IP rate limiting, and a honeypot field.
-- Resend delivery with a `mailto:` fallback when email delivery is not configured.
-- CV download endpoint with a static asset fallback.
-- Dark/light theme and responsive layout.
+- Responsive personal portfolio with project case studies.
+- Professional experience, education, and certifications sections.
+- Skills and technology showcase.
+- Contact form with server-side validation.
+- Per-IP rate limiting and honeypot spam protection.
+- Email delivery through Resend.
+- Mailto fallback when email delivery is unavailable.
+- CV download functionality.
+- Dark and light theme support.
+- Responsive design for desktop, tablet, and mobile.
 
-## Requirements
+## Technology Stack
 
-- Node.js 22 or newer (developed and verified with Node 22.24.0)
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript |
+| Styling | Tailwind CSS |
+| Build Tool | Vite |
+| Backend | Node.js, Express 4 |
+| Email Service | Resend |
+| Deployment | Vercel (Frontend), Render (Backend) |
+| Package Manager | npm |
+
+## Deployment Architecture
+
+The application uses separate hosting services for the frontend and backend.
+
+- **Frontend — Vercel:** Hosts the React application and serves the production build.
+- **Backend — Render:** Hosts the Express server, contact API, and CV download functionality.
+- **Email Delivery — Resend:** Handles contact form email notifications.
+
+### Live Deployment
+
+| Service | URL |
+|---|---|
+| Portfolio | https://samillah-mutoni-profile.vercel.app/ |
+| GitHub | https://github.com/Samillah47/samillah-mutoni-profile |
+| Backend | Add your deployed Render service URL after deployment |
+
+## Getting Started
+
+### Requirements
+
+- Node.js 22 or newer
 - npm
 
-## Local development
+### Installation
 
-1. Install dependencies:
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Samillah47/samillah-mutoni-profile.git
+   ```
+
+2. Navigate into the project:
+
+   ```bash
+   cd samillah-mutoni-profile
+   ```
+
+3. Install dependencies:
 
    ```bash
    npm install
    ```
 
-   Use `npm ci` instead when `package-lock.json` is present and you need an exact dependency tree.
+   Use `npm ci` when `package-lock.json` is available and you need a reproducible dependency installation.
 
-2. Create your local environment file:
+4. Configure environment variables:
 
    ```bash
    cp .env.example .env
    ```
 
-   Edit `.env` and set the values described below. `.env` is ignored by Git; `.env.example` contains placeholders only.
-
-3. Start the development server:
+5. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-   Open http://localhost:3000. In development, Express runs the API and Vite serves the frontend with hot reload.
+6. Open http://localhost:3000.
 
-### Environment variables
+## Environment Variables
 
 | Variable | Required | Description |
-| --- | --- | --- |
-| `RESEND_API_KEY` | For form delivery | Resend API key, starting with `re_`. Server-side only. When missing or invalid, the contact form falls back to the visitor's mail client. |
-| `CONTACT_TO_EMAIL` | For form delivery | Inbox that receives contact form submissions. Use the same address shown on the portfolio so the `mailto:` fallback goes to the right place. |
-| `CONTACT_FROM_EMAIL` | Optional | Sender address. Default: `Portfolio Contact <onboarding@resend.dev>`. In production, use an address on a domain verified in Resend. |
-| `PORT` | Optional | Local port. Defaults to `3000`. Render supplies `PORT` automatically; do not set it in Render. |
-| `NODE_ENV` | Production | Set to `production` so Express serves `dist` instead of the Vite dev middleware. Render: set it explicitly. |
+|---|---|---|
+| `RESEND_API_KEY` | For email delivery | Resend API key. Server-side only. |
+| `CONTACT_TO_EMAIL` | For email delivery | Email address receiving contact form submissions. |
+| `CONTACT_FROM_EMAIL` | Optional | Verified sender email address. |
+| `PORT` | Optional | Server port. Defaults to 3000 locally. |
+| `NODE_ENV` | Production | Set to `production` for production deployment. |
+
+**Security:** Never expose `RESEND_API_KEY` in frontend code or commit real environment variables to GitHub.
 
 `GEMINI_API_KEY` and `APP_URL` are no longer used by this application.
 
-## Production build and local test
+## Production Build
+
+Build the frontend:
 
 ```bash
 npm run build
+```
+
+Start the production Express server locally:
+
+```bash
 NODE_ENV=production npm start
 ```
 
-Then open http://localhost:3000. The production server:
+The Express server serves the built frontend from `dist` and provides the following endpoints:
 
-- Builds/serves the static files from `dist`.
-- Exposes `/api/health`, `/api/cv/download`, `/api/contact/status`, and `/api/contact`.
-- Falls back to `dist/index.html` for client-side routes.
-- Listens on `0.0.0.0:${PORT}` for Render.
+- `/api/health`
+- `/api/cv/download`
+- `/api/contact/status`
+- `/api/contact`
 
-## Render deployment
+## Deployment Guide
 
-1. Push this project to a GitHub repository (do not commit `.env`).
-2. In Render, create a **New → Web Service** and connect the repository.
-3. Configure the service:
-   - **Root Directory:** the project root (or the folder containing `package.json`).
-   - **Build Command:** `npm ci` (use `npm install` only if there is no `package-lock.json`).
-   - **Start Command:** `npm start`
-   - **Health Check Path:** `/api/health`
-   - **Node Version:** 22 (the `engines` field requires Node 22+).
-4. Add environment variables in the Render service settings:
+### Frontend — Vercel
 
-   | Key | Value |
-   | --- | --- |
-   | `NODE_ENV` | `production` |
-   | `RESEND_API_KEY` | Your Resend API key (starts with `re_`) |
-   | `CONTACT_TO_EMAIL` | The inbox that should receive submissions |
-   | `CONTACT_FROM_EMAIL` | Optional verified sender address |
+1. Sign in to [Vercel](https://vercel.com/).
+2. Import the GitHub repository.
+3. Select `samillah-mutoni-profile`.
+4. Configure the project:
 
-   Leave `PORT` unset so Render can assign it.
+   | Setting | Value |
+   |---|---|
+   | Framework Preset | Vite |
+   | Root Directory | `./` |
+   | Build Command | `npm run build` |
+   | Output Directory | `dist` |
+   | Install Command | `npm ci` |
 
-5. Deploy and verify:
-   - Open `/api/health` — it should return `{"ok":true}`.
-   - Open `/api/cv/download` — it should download the CV PDF.
-   - Submit the contact form with valid data and confirm the email arrives.
-   - Test the `mailto:` fallback by temporarily removing `RESEND_API_KEY` in a non-production preview.
+5. Deploy the application.
 
-### Resend notes
+Vercel automatically rebuilds the frontend when changes are pushed to the connected GitHub repository.
 
-- Verify the sender domain in Resend before using a custom `CONTACT_FROM_EMAIL`.
-- Resend's `onboarding@resend.dev` sender is limited to your Resend account email. If you need submissions sent to a different inbox, use a verified domain and set `CONTACT_FROM_EMAIL` accordingly.
-- Keep `RESEND_API_KEY` only in Render's environment settings. It must never be added to the frontend or committed to Git.
+### Backend — Render
 
-## API endpoints
+1. Sign in to [Render](https://render.com/).
+2. Create a new **Web Service**.
+3. Connect the GitHub repository.
+4. Configure:
+
+   | Setting | Value |
+   |---|---|
+   | Root Directory | Project root |
+   | Build Command | `npm ci` |
+   | Start Command | `npm start` |
+   | Health Check Path | `/api/health` |
+   | Node Version | 22 |
+
+5. Add the following environment variables in Render:
+
+   ```text
+   NODE_ENV=production
+   RESEND_API_KEY=your_resend_api_key
+   CONTACT_TO_EMAIL=your_email_address
+   CONTACT_FROM_EMAIL=your_verified_sender_address
+   ```
+
+   Leave `PORT` unset because Render provides it automatically.
+
+6. Deploy the backend.
+
+**Important:** When the frontend and backend are hosted separately, configure the frontend API requests to use the deployed Render backend URL. Ensure the backend allows requests from the Vercel portfolio domain through appropriate CORS configuration. Keep all private API keys on the backend.
+
+## API Endpoints
 
 | Endpoint | Method | Description |
-| --- | --- | --- |
-| `/api/health` | GET | Health check for Render and uptime monitoring. |
-| `/api/cv/download` | GET | Returns the CV PDF with a download filename. |
-| `/api/contact/status` | GET | Reports whether Resend delivery is configured and the configured recipient. |
-| `/api/contact` | POST | Validates and sends a contact message. Rate limited to 5 submissions per IP per 15 minutes. Honeypot submissions receive a success-style response without sending email. |
+|---|---|---|
+| `/api/health` | GET | Backend health check. |
+| `/api/cv/download` | GET | Downloads the CV PDF. |
+| `/api/contact/status` | GET | Checks contact email configuration. |
+| `/api/contact` | POST | Validates and sends contact messages. |
 
-## Project structure
+The contact endpoint applies a limit of five submissions per IP address every 15 minutes and includes honeypot protection.
+
+## Project Structure
 
 ```text
-server.ts                 Express API and production static/SPA server
-src/                      React frontend
-  components/             Sections and interactive components
-  data/                   Portfolio content (profile, projects, skills, etc.)
-  types/                  Shared TypeScript types
-public/assets/            CV PDF and portrait image
-vite.config.ts            Vite and Tailwind configuration
+samillah-mutoni-profile/
+├── public/
+│   └── assets/
+│       ├── CV PDF
+│       └── Profile image
+├── src/
+│   ├── components/
+│   ├── data/
+│   └── types/
+├── server.ts
+├── vite.config.ts
+├── package.json
+├── package-lock.json
+├── .env.example
+└── README.md
 ```
 
-## Notes
+## Security Considerations
 
-- `node_modules`, `dist`, logs, and all `.env*` files except `.env.example` are ignored by Git.
-- Email keys and delivery settings live only on the server. The frontend never receives the Resend key.
-- The contact form uses a hidden honeypot field. Legitimate users do not see or fill it; automated submissions are rejected silently without sending email.
-- If the form returns "too many messages", wait for the rate-limit window to reset or use the direct email option.
+- Environment variables are excluded from Git.
+- Resend API keys remain server-side.
+- Contact submissions are validated on the backend.
+- Rate limiting helps prevent automated spam.
+- Honeypot protection filters automated submissions.
+- Production sender domains should be verified through Resend.
+
+## Contact
+
+**Samillah Mutoni**
+
+Software Engineering Graduate | Backend-Focused Full-Stack Developer
+
+- Portfolio: https://samillah-mutoni-profile.vercel.app/
+- GitHub: https://github.com/Samillah47
+- Email: samillah.mutoni9@gmail.com
+
+---
+
+*Built with passion for software engineering, continuous learning, and creating solutions that make a difference.*
